@@ -1,0 +1,229 @@
+BMP Infotech
+
+composer create-project laravel/laravel bmpapp
+cd bmpapp
+
+composer require jeroennoten/laravel-adminlte
+php artisan adminlte:install
+npm install && npm run build
+
+
+'menu' => [
+
+    ['header' => 'Dashboard'],
+    [
+        'text' => 'Dashboard',
+        'route' => 'dashboard',
+        'icon'  => 'fas fa-tachometer-alt'
+    ],
+
+    ['header' => 'MASTER'],
+    [
+        'text' => 'Construction Information',
+        'route' => 'construction-info.index',
+        'icon'  => 'fas fa-info-circle',
+    ],
+    [
+        'text' => 'Unit Details',
+        'route' => 'unit-details.index',
+        'icon'  => 'fas fa-building',
+    ],
+    [
+        'text' => 'Product Details',
+        'route' => 'product-details.index',
+        'icon'  => 'fas fa-box',
+    ],
+    [
+        'text' => 'Users',
+        'route' => 'users.index',
+        'icon'  => 'fas fa-users',
+    ],
+
+    ['header' => 'CONSTRUCTION SITES'],
+    [
+        'text' => 'Site Details',
+        'route' => 'sites.index',
+        'icon'  => 'fas fa-map-marker-alt'
+    ],
+    [
+        'text' => 'Site Accounts',
+        'icon' => 'fas fa-wallet',
+        'submenu' => [
+            [
+                'text' => 'Supervisor Accounts',
+                'route' => 'supervisor-accounts.index'
+            ],
+            [
+                'text' => 'Office Expense',
+                'route' => 'office-expense.index'
+            ],
+        ]
+    ],
+    [
+        'text' => 'Material Register',
+        'route' => 'material-register.index',
+        'icon'  => 'fas fa-cubes'
+    ],
+    [
+        'text' => 'Labor Register',
+        'route' => 'labor-register.index',
+        'icon'  => 'fas fa-users-cog'
+    ],
+    [
+        'text' => 'Supervisor TA',
+        'route' => 'supervisor-ta.index',
+        'icon'  => 'fas fa-car'
+    ],
+    [
+        'text' => 'Transport Charge',
+        'route' => 'transport-charge.index',
+        'icon'  => 'fas fa-truck'
+    ],
+
+    ['header' => 'OFFICE ACCOUNTS'],
+    [
+        'text' => 'Petty Cash',
+        'route' => 'petty-cash.index',
+        'icon' => 'fas fa-coins'
+    ],
+    [
+        'text' => 'Other Expense',
+        'route' => 'other-expense.index',
+        'icon' => 'fas fa-money-bill'
+    ],
+    [
+        'text' => 'Drawing & Design Details',
+        'route' => 'drawing-design.index',
+        'icon' => 'fas fa-drafting-compass'
+    ],
+    [
+        'text' => 'Employee Salary Expense',
+        'route' => 'employee-salary.index',
+        'icon' => 'fas fa-rupee-sign'
+    ],
+
+    ['header' => 'PURCHASE'],
+    [
+        'text' => 'Purchase Entry List',
+        'route' => 'purchase-entry.index',
+    ],
+    [
+        'text' => 'Payment Given List',
+        'route' => 'payment-given.index',
+    ],
+    [
+        'text' => 'Payment Pending List',
+        'route' => 'payment-pending.index',
+    ],
+    [
+        'text' => 'TAX Report Purchase',
+        'route' => 'tax-report-purchase.index',
+    ],
+
+    ['header' => 'CONTACTS & DETAILS'],
+    [
+        'text' => 'Contractor Bank Details',
+        'route' => 'contractor-bank.index',
+    ],
+    [
+        'text' => 'Employee Bank Details',
+        'route' => 'employee-bank.index',
+    ],
+    [
+        'text' => 'Contractors Profile',
+        'route' => 'contractor-profile.index',
+    ],
+    [
+        'text' => 'Employee Profile',
+        'route' => 'employee-profile.index',
+    ],
+
+    ['header' => 'QUOTATION'],
+    [
+        'text' => 'Category',
+        'route' => 'quote-category.index',
+    ],
+    [
+        'text' => 'Products',
+        'route' => 'quote-products.index',
+    ],
+    [
+        'text' => 'Quotation List',
+        'route' => 'quotation.index',
+    ],
+
+    ['header' => 'REPORTS'],
+    [
+        'text' => 'Customer Report',
+        'icon' => 'fas fa-user',
+        'submenu' => [
+            ['text' => 'Customer', 'route' => 'report.customer'],
+            ['text' => 'Audit Report', 'route' => 'report.audit'],
+        ]
+    ],
+    [
+        'text' => 'Site Report',
+        'route' => 'report.site',
+    ],
+    [
+        'text' => 'Site Stage Wise Profit',
+        'route' => 'report.stage-profit',
+    ],
+    [
+        'text' => 'Completed Stage Profit',
+        'route' => 'report.completed-profit',
+    ],
+    [
+        'text' => 'Monthly Net Profit',
+        'route' => 'report.monthly-profit',
+    ],
+    [
+        'text' => 'Yearly Net Profit',
+        'route' => 'report.yearly-profit',
+    ],
+
+    ['header' => 'SYSTEM'],
+    [
+        'text' => 'Backup',
+        'route' => 'backup.index',
+        'icon' => 'fas fa-database'
+    ],
+],
+
+
+
+php artisan make:model ConstructionInformation -mcr
+php artisan make:model UnitDetail -mcr
+php artisan make:model ProductDetail -mcr
+php artisan make:model Site -mcr
+php artisan make:model DailyLog -mcr
+php artisan make:model MaterialRegister -mcr
+php artisan make:model LaborRegister -mcr
+php artisan make:model SiteAccount -mcr
+php artisan make:model SupervisorAccount -mcr
+php artisan make:model OfficeExpense -mcr
+php artisan make:model SupervisorTA -mcr
+php artisan make:model TransportCharge -mcr
+php artisan make:model PettyCash -mcr
+php artisan make:model OtherExpense -mcr
+php artisan make:model DrawingDesignDetail -mcr
+php artisan make:model EmployeeSalaryExpense -mcr
+php artisan make:model PurchaseEntry -mcr
+php artisan make:model PaymentGiven -mcr
+php artisan make:model PaymentPending -mcr
+php artisan make:model TaxPurchaseReport -mcr
+php artisan make:model ContractorBankDetail -mcr
+php artisan make:model EmployeeBankDetail -mcr
+php artisan make:model ContractorProfile -mcr
+php artisan make:model EmployeeProfile -mcr
+php artisan make:model QuotationCategory -mcr
+php artisan make:model QuotationProduct -mcr
+php artisan make:model Quotation -mcr
+php artisan make:model CustomerReport -mcr
+php artisan make:model AuditReport -mcr
+php artisan make:model SiteReport -mcr
+php artisan make:model StageProfit -mcr
+php artisan make:model CompletedStageProfit -mcr
+php artisan make:model MonthlyNetProfitReport -mcr
+php artisan make:model YearlyNetProfitReport -mcr
+php artisan make:model Backup -mcr
